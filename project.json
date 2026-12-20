@@ -44,7 +44,7 @@
       {
         "editingStatus": "InProgress",
         "testCaseId": "f58064ca-0eed-4782-9c3c-7eaafdaa8ab7",
-        "dataVariationFilePath": ".variations\\ReorderTestData_MahfouzMohamedMahfouz_Data.json",
+        "dataVariationFilePath": ".variations\\ReorderTestData_Data.json",
         "testCaseType": "TestCase",
         "executionTemplateInvokeIsolated": false,
         "fileName": "ReorderDecision_Test.xaml"
