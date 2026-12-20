@@ -35,6 +35,7 @@
       <x:String>System.Linq.Expressions</x:String>
       <x:String>System.Numerics</x:String>
       <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -99,7 +100,7 @@
       <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="845,683" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="802,683" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataRow" Name="currentRow" />
       <Variable x:TypeArguments="x:Int32" Default="[0]" Name="index" />
@@ -260,7 +261,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_9">
+                          <Assign DisplayName="Assigns a data row from a low stock table" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_9">
                             <Assign.To>
                               <OutArgument x:TypeArguments="sd:DataRow">[currentRow]</OutArgument>
                             </Assign.To>
@@ -268,7 +269,7 @@
                               <InArgument x:TypeArguments="sd:DataRow">[dtLow.Rows(index)]</InArgument>
                             </Assign.Value>
                           </Assign>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Next product: &quot; + currentRow(&quot;SKU&quot;).ToString]" />
+                          <ui:LogMessage DisplayName="Log - SKU for the next product in stock " sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Next product: &quot; + currentRow(&quot;SKU&quot;).ToString]" />
                         </Sequence>
                       </If.Then>
                     </If>
@@ -310,9 +311,9 @@
                                 <InArgument x:TypeArguments="x:Int32" x:Key="in_Qty">[CInt(currentRow("Qty"))]</InArgument>
                               </ui:InvokeWorkflowFile.Arguments>
                             </ui:InvokeWorkflowFile>
-                            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {currentRow(&quot;SKU&quot;).ToString, currentRow(&quot;Product&quot;).ToString, orderQty, cost, status}]" DataTable="[dtResult]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="616,221" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
-                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[currentRow(&quot;SKU&quot;).ToString + &quot;: order &quot; + orderQty.ToString + &quot;, cost &quot; + cost.ToString + &quot;, &quot; + status]" />
-                            <Assign sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="Assign_11">
+                            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {currentRow(&quot;SKU&quot;).ToString, currentRow(&quot;Product&quot;).ToString, orderQty, cost, status}]" DataTable="[dtResult]" DisplayName="Add stock reorder item details to data table" sap:VirtualizedContainerService.HintSize="616,221" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                            <ui:LogMessage DisplayName="Log - SKU, quantity, cost, and status" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[currentRow(&quot;SKU&quot;).ToString + &quot;: order &quot; + orderQty.ToString + &quot;, cost &quot; + cost.ToString + &quot;, &quot; + status]" />
+                            <Assign DisplayName="Increments a numerical index variable" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="Assign_11">
                               <Assign.To>
                                 <OutArgument x:TypeArguments="x:Int32">[index]</OutArgument>
                               </Assign.To>
@@ -357,47 +358,94 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <Transition.Condition>[index &gt;= dtLow.Rows.Count]</Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID1" DisplayName="Final State" sap:VirtualizedContainerService.HintSize="2007.0000000000002,1525" sap2010:WorkflowViewState.IdRef="State_4" IsFinal="True">
+                      <State x:Name="__ReferenceID1" DisplayName="Final State" sap:VirtualizedContainerService.HintSize="730,2733" sap2010:WorkflowViewState.IdRef="State_4" IsFinal="True">
                         <State.Entry>
-                          <Sequence sap:VirtualizedContainerService.HintSize="1961,1410" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                          <Sequence sap:VirtualizedContainerService.HintSize="684,2618" sap2010:WorkflowViewState.IdRef="Sequence_11">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <Sequence sap:VirtualizedContainerService.HintSize="1927,1350" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                            <Sequence DisplayName="Generates a stock reorder report, highlights approvals, and logs summary." sap:VirtualizedContainerService.HintSize="650,2558" sap2010:WorkflowViewState.IdRef="Sequence_12">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <If Condition="[fileRead]" sap:VirtualizedContainerService.HintSize="1893,1117" sap2010:WorkflowViewState.IdRef="If_3">
+                              <If Condition="[fileRead]" DisplayName="File Read?" sap:VirtualizedContainerService.HintSize="616,2309" sap2010:WorkflowViewState.IdRef="If_3">
                                 <If.Then>
-                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1891,972" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,2146" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                    <Sequence.Variables>
+                                      <Variable x:TypeArguments="x:Int32" Name="idx" />
+                                    </Sequence.Variables>
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <If Condition="[file.Exists(outputPath)]" sap:VirtualizedContainerService.HintSize="1857,312" sap2010:WorkflowViewState.IdRef="If_4">
+                                    <If Condition="[file.Exists(outputPath)]" DisplayName="File exists?" sap:VirtualizedContainerService.HintSize="488,338" sap2010:WorkflowViewState.IdRef="If_4">
                                       <If.Then>
-                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,167" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Sequence_15">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <ui:DeleteFileX DisplayName="Delete File" sap:VirtualizedContainerService.HintSize="416,107" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="[outputPath]" />
+                                          <ui:DeleteFileX DisplayName="Delete File" sap:VirtualizedContainerService.HintSize="416,115" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="[outputPath]" />
                                         </Sequence>
                                       </If.Then>
                                     </If>
-                                    <ui:WriteRange StartingCell="{x:Null}" DataTable="[dtResult]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="1857,247" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="ReorderList" WorkbookPath="[outputPath]" />
-                                    <ui:AutoFit DisplayName="Auto Fit Workbook" sap:VirtualizedContainerService.HintSize="1857,203" sap2010:WorkflowViewState.IdRef="AutoFit_1" SheetName="ReorderList" WorkbookPath="[outputPath]" />
-                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1857,150" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[dtResult.Rows.Count.ToString + &quot; low products · Ordered total &quot; + dtResult.AsEnumerable().Where(Function(r) r(&quot;Status&quot;).ToString = &quot;Ordered&quot;).Sum(Function(r) CDec(r(&quot;Cost&quot;))).ToString(&quot;N2&quot;) + &quot; EGP · &quot; + dtResult.AsEnumerable().Count(Function(r) r(&quot;Status&quot;).ToString = &quot;Needs approval&quot;).ToString + &quot; need approval&quot;]" />
+                                    <Assign DisplayName="Set sort order" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_12">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[dtResult.DefaultView.Sort]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">["Cost DESC"]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Apply sort" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_13">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="sd:DataTable">[dtResult]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="sd:DataTable">[dtResult.DefaultView.ToTable]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:WriteRange StartingCell="{x:Null}" DataTable="[dtResult]" DisplayName="Write stock reorder list data to an Excel file." sap:VirtualizedContainerService.HintSize="488,279" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="ReorderList" WorkbookPath="[outputPath]" />
+                                    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[idx]" DataTable="[dtResult]" DisplayName="Colour Needs approval rows" sap:VirtualizedContainerService.HintSize="488,726" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+                                      <ui:ForEachRow.Body>
+                                        <ActivityAction x:TypeArguments="sd:DataRow">
+                                          <ActivityAction.Argument>
+                                            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+                                          </ActivityAction.Argument>
+                                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="486,544" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <If Condition="[CurrentRow(&quot;Status&quot;).ToString = &quot;Needs approval&quot;]" DisplayName="Checks stock reorder status and sets Excel cell color" sap:VirtualizedContainerService.HintSize="452,484" sap2010:WorkflowViewState.IdRef="If_5">
+                                              <If.Then>
+                                                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                  <ui:SetRangeColor Color="[System.Drawing.Color.FromArgb(255, 235, 156)]" DisplayName="Set Excel range color for &quot;need approval&quot;" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetRangeColor_1" Range="[&quot;A&quot; + (idx + 2).ToString + &quot;:E&quot; + (idx + 2).ToString]" SheetName="ReorderList" WorkbookPath="[outputPath]" />
+                                                </Sequence>
+                                              </If.Then>
+                                            </If>
+                                          </Sequence>
+                                        </ActivityAction>
+                                      </ui:ForEachRow.Body>
+                                    </ui:ForEachRow>
+                                    <ui:AutoFit DisplayName="Auto fit columns and rows in the 'ReorderList' Excel sheet." sap:VirtualizedContainerService.HintSize="488,227" sap2010:WorkflowViewState.IdRef="AutoFit_1" SheetName="ReorderList" WorkbookPath="[outputPath]" />
+                                    <ui:LogMessage DisplayName="Log - stock reorder summary" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[dtResult.Rows.Count.ToString + &quot; low products · Ordered total &quot; + dtResult.AsEnumerable().Where(Function(r) r(&quot;Status&quot;).ToString = &quot;Ordered&quot;).Sum(Function(r) CDec(r(&quot;Cost&quot;))).ToString(&quot;N2&quot;) + &quot; EGP · &quot; + dtResult.AsEnumerable().Count(Function(r) r(&quot;Status&quot;).ToString = &quot;Needs approval&quot;).ToString + &quot; need approval&quot;]" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <ui:LogMessage DisplayName="Log - finished run" sap:VirtualizedContainerService.HintSize="1893,150" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Run finished&quot;]" />
+                              <ui:LogMessage DisplayName="Log - finished run" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Run finished&quot;]" />
                             </Sequence>
                           </Sequence>
                         </State.Entry>
