@@ -131,9 +131,9 @@
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <State x:Name="__ReferenceID3" DisplayName="init" sap:VirtualizedContainerService.HintSize="696,2155" sap2010:WorkflowViewState.IdRef="State_1">
+      <State x:Name="__ReferenceID3" DisplayName="Start Run and Find Low Products" sap:VirtualizedContainerService.HintSize="696,2122" sap2010:WorkflowViewState.IdRef="State_1">
         <State.Entry>
-          <Sequence DisplayName="Read the file" sap:VirtualizedContainerService.HintSize="650,1760" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Read the file" sap:VirtualizedContainerService.HintSize="650,1727" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -170,7 +170,7 @@
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <ui:LogMessage DisplayName="Log - stock file cannot be read" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Stock file could not be read: &quot; + exception.Message + &quot;at:&quot; + exception.Source]" />
+                      <ui:LogMessage DisplayName="Log - stock file cannot be read" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Stock file could not be read: &quot; + exception.Message]" />
                     </Sequence>
                   </ActivityAction>
                 </Catch>
@@ -185,7 +185,7 @@
                 </Sequence>
               </TryCatch.Finally>
             </TryCatch>
-            <If Condition="[fileRead]" DisplayName="File read?" sap:VirtualizedContainerService.HintSize="616,855" sap2010:WorkflowViewState.IdRef="If_1">
+            <If Condition="[fileRead]" DisplayName="File read?" sap:VirtualizedContainerService.HintSize="616,822" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,668" sap2010:WorkflowViewState.IdRef="Sequence_6">
                   <sap:WorkflowViewStateService.ViewState>
@@ -213,15 +213,6 @@
                   <ui:LogMessage DisplayName="Log - Count Stock and Low" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Stock rows: &quot; + dtStock.Rows.Count.ToString + &quot;, low products: &quot; + dtLow.Rows.Count.ToString]" />
                 </Sequence>
               </If.Then>
-              <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_7">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                </Sequence>
-              </If.Else>
             </If>
           </Sequence>
         </State.Entry>
@@ -358,7 +349,7 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <Transition.Condition>[index &gt;= dtLow.Rows.Count]</Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID1" DisplayName="Final State" sap:VirtualizedContainerService.HintSize="730,2733" sap2010:WorkflowViewState.IdRef="State_4" IsFinal="True">
+                      <State x:Name="__ReferenceID1" DisplayName="Finish Run" sap:VirtualizedContainerService.HintSize="730,2733" sap2010:WorkflowViewState.IdRef="State_4" IsFinal="True">
                         <State.Entry>
                           <Sequence sap:VirtualizedContainerService.HintSize="684,2618" sap2010:WorkflowViewState.IdRef="Sequence_11">
                             <sap:WorkflowViewStateService.ViewState>
@@ -372,9 +363,9 @@
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <If Condition="[fileRead]" DisplayName="File Read?" sap:VirtualizedContainerService.HintSize="616,2309" sap2010:WorkflowViewState.IdRef="If_3">
+                              <If Condition="[fileRead]" DisplayName="File Read?" sap:VirtualizedContainerService.HintSize="616,2134" sap2010:WorkflowViewState.IdRef="If_3">
                                 <If.Then>
-                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,2146" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,1971" sap2010:WorkflowViewState.IdRef="Sequence_13">
                                     <Sequence.Variables>
                                       <Variable x:TypeArguments="x:Int32" Name="idx" />
                                     </Sequence.Variables>
@@ -440,12 +431,12 @@
                                         </ActivityAction>
                                       </ui:ForEachRow.Body>
                                     </ui:ForEachRow>
-                                    <ui:AutoFit DisplayName="Auto fit columns and rows in the 'ReorderList' Excel sheet." sap:VirtualizedContainerService.HintSize="488,227" sap2010:WorkflowViewState.IdRef="AutoFit_1" SheetName="ReorderList" WorkbookPath="[outputPath]" />
-                                    <ui:LogMessage DisplayName="Log - stock reorder summary" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[dtResult.Rows.Count.ToString + &quot; low products · Ordered total &quot; + dtResult.AsEnumerable().Where(Function(r) r(&quot;Status&quot;).ToString = &quot;Ordered&quot;).Sum(Function(r) CDec(r(&quot;Cost&quot;))).ToString(&quot;N2&quot;) + &quot; EGP · &quot; + dtResult.AsEnumerable().Count(Function(r) r(&quot;Status&quot;).ToString = &quot;Needs approval&quot;).ToString + &quot; need approval&quot;]" />
+                                    <ui:AutoFit DisplayName="Auto fit columns and rows in the 'ReorderList' Excel sheet." sap:VirtualizedContainerService.HintSize="488,218" sap2010:WorkflowViewState.IdRef="AutoFit_1" SheetName="ReorderList" WorkbookPath="[outputPath]" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <ui:LogMessage DisplayName="Log - finished run" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Run finished&quot;]" />
+                              <ui:LogMessage DisplayName="Log - finished run" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Run finished&quot;]" />
+                              <ui:LogMessage DisplayName="Log - stock reorder summary" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[dtResult.Rows.Count.ToString + &quot; low products · Ordered total &quot; + dtResult.AsEnumerable().Where(Function(r) r(&quot;Status&quot;).ToString = &quot;Ordered&quot;).Sum(Function(r) CDec(r(&quot;Cost&quot;))).ToString(&quot;N2&quot;) + &quot; EGP · &quot; + dtResult.AsEnumerable().Count(Function(r) r(&quot;Status&quot;).ToString = &quot;Needs approval&quot;).ToString + &quot; need approval&quot;]" />
                             </Sequence>
                           </Sequence>
                         </State.Entry>

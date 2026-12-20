@@ -88,7 +88,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ReorderDecision" sap:VirtualizedContainerService.HintSize="874,987" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ReorderDecision" sap:VirtualizedContainerService.HintSize="800,987" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Decimal" Name="approvalLimit">
         <Variable.Default>
@@ -125,7 +125,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Cost need apporval" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_3">
+          <Assign DisplayName="Cost needs apporval" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_3">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
             </Assign.To>
